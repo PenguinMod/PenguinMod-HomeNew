@@ -73,7 +73,7 @@
 	}
 
 	:global(body.app-theme-dark) .search {
-		background-color: #0a0a0a;
+		background-color: #ffffff10;
 	}
 
 	.search-bar {
