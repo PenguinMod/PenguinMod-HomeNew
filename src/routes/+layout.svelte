@@ -6,7 +6,7 @@
     // Components
     import NavigationBar from "$lib/components/Navigation/NavigationBar.svelte";
     import PenguinActionIndicator from "$lib/components/PenguinActionIndicator.svelte";
-    
+
     import TranslationLoader from "$lib/resources/localization/translation/loader.js";
     import Authenticator from "$lib/resources/penguinmod/authentication/authenticator.js";
 
@@ -15,7 +15,7 @@
     import StoreSession from "$lib/stores/session.js";
 
     let { children } = $props();
-    
+
     // Initialize translations by default.
     $effect(() => {
         const activeLanguage = $StoreSettings.appLanguage;
@@ -29,7 +29,7 @@
                 await Authenticator.updateOutdatedUserInfo();
             } catch (err) {
                 // assume we got logged out if Reauthenticate
-                if (err instanceof PenguinModAPIError && err.message === "Reauthenticate") {
+                if (err instanceof PenguinModAPIError && err.message === "InvalidToken") {
                     await Authenticator.logout();
                 } else {
                     console.error(err);
@@ -58,7 +58,7 @@
         top: 0;
         width: 100%;
         height: 100%;
-        
+
         /* TODO: The navbar should not be above the scrollbar */
         overflow: auto;
     }

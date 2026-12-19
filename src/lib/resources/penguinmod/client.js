@@ -30,9 +30,11 @@ if (browser) {
     PenguinModClient.injectOptions = (options) => {
         // NOTE: we give some info that PM Home is what is using the apimodule right now
         return {
+            ...options,
             headers: {
                 "PenguinMod-Frontend": location.host,
                 "PenguinMod-FrontendType": "PenguinMod-HomeNew",
+                ...options.headers,
             },
         };
     };

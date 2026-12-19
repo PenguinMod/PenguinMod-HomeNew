@@ -16,6 +16,7 @@ class Authenticator {
     static async cacheUserInfo() {
         const currentSettings = get(StoreSettings);
         const token = currentSettings.token;
+        PenguinModClient.setToken(token);
 
         // get the current user info
         const userInfo = await PenguinModClient.users.getInfo();
@@ -60,11 +61,6 @@ class Authenticator {
     static async loginToken(token) {
         // NOTE: We want to account for the fact that the page can be reloaded early by the user.
         const currentSettings = get(StoreSettings);
-
-        // test that we can actually log in
-        // NOTE: if this fails, that's really odd that we got this far into whatever login method gave us this token
-        PenguinModClient.setToken(token);
-        await PenguinModClient.users.getInfo();
 
         // cache the user info so the site can actually use this account's info immediately
         this.dirtyUserInfo();
