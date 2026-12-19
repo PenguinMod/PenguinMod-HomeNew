@@ -200,7 +200,7 @@
             </a>
             <!-- TODO: This should link to the my stuff tab -->
             <a
-                href={PUBLIC_STUDIO_URL}
+                href="mystuff"
                 class="navigation-button-link"
                 {@attach LocalizedTooltip("navigation.mystuff")}
             >
@@ -209,7 +209,7 @@
                 </button>
             </a>
             {#if $StoreSession.userCachedAdmin || $StoreSession.userCachedMod}
-                <!-- TODO: This should link to the admin panell -->
+                <!-- TODO: This should link to the admin panel -->
                 <!-- NOTE: We dont translate admin-only elements -->
                 <a
                     href={PUBLIC_STUDIO_URL}

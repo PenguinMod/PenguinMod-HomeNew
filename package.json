@@ -23,5 +23,10 @@
 		"readline-sync": "^1.4.10",
 		"svelte": "^5.55.1",
 		"vite": "^6.2.6"
+	},
+	"allowScripts": {
+		"github:PenguinMod/PenguinMod-SvelteUI#c296fa5ffae4837d9fed219a81de489b7c2cc33d": true,
+		"esbuild@0.25.3": true,
+		"protobufjs@7.6.4": true
 	}
 }
