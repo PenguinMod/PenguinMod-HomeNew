@@ -32,6 +32,7 @@
 		search();
 	}}>
 		<input
+			class="search-bar"
 			type="search"
 			placeholder={TranslationMapper.mapCurrent("navigation.search", "Search...")}
 			bind:value={query}
@@ -61,5 +62,36 @@
 <style>
 	.search {
 		position: relative;
+		margin-left: .25rem;
+		margin-right: .25rem;
+		padding: 0 .25rem;
+		border: 0px;
+		border-radius: 4px;
+		outline: 0px;
+		color: #ffffff;
+		background-color: #00000026;
+	}
+
+	:global(body.app-theme-dark) .search {
+		background-color: #0a0a0a;
+	}
+
+	.search-bar {
+		cursor: text;
+		width: 16rem;
+		height: 30px;
+		background: transparent;
+		border: 0;
+		color: #ffffff;
+		outline: 0;
+	}
+
+	::placeholder {
+		color: white;
+		opacity: 0.75;
+	}
+	:-ms-input-placeholder {
+		color: white;
+		opacity: 0.75;
 	}
 </style>
